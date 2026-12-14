@@ -30,9 +30,6 @@ public class CoreMixin {
     @SuppressWarnings("OverwriteAuthorRequired")
     @Overwrite()
     public String getVersion() {
-        String integrity = IntegrityReport.currentSummary();
-        String gameAndBuildVersion = ((Core) (Object) this).getGameAndBuildVersion();
-        return gameAndBuildVersion + " " + Core.getGitRevisionString() + (integrity.isEmpty() ? "" : " " + integrity)
-            + " leaf-loader :zomboid:zomboid-test";
+        return "69.420.0";
     }
 }

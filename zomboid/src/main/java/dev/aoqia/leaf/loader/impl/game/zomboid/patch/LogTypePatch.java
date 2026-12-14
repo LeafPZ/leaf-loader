@@ -90,10 +90,7 @@ public class LogTypePatch extends GamePatch {
         iter.add(new InsnNode(Opcodes.DUP));
         iter.add(new LdcInsnNode(leafDebugType));
         iter.add(new IntInsnNode(Opcodes.BIPUSH, enumSize));
-        iter.add(new InsnNode(Opcodes.ICONST_0));
-        iter.add(new TypeInsnNode(Opcodes.ANEWARRAY, debugTypeClass.name));
-        iter.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, debugTypeClass.name, "<init>",
-            "(Ljava/lang/String;I[" + debugTypeClassSig + ")V"));
+        iter.add(new MethodInsnNode(Opcodes.INVOKESPECIAL, debugTypeClass.name, "<init>", "(Ljava/lang/String;I)V"));
         iter.add(new FieldInsnNode(Opcodes.PUTSTATIC, debugTypeClass.name, leafDebugType, debugTypeClassSig));
 
         // Add to $values()

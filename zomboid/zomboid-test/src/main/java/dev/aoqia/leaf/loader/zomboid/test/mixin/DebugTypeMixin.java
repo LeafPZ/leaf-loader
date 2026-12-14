@@ -27,8 +27,4 @@ import zombie.debug.DebugType;
 @Mixin(DebugType.class)
 public enum DebugTypeMixin {
     LOADER_ZOMBOID_TEST_A();
-
-    @Shadow
-    DebugTypeMixin(DebugType... alsoActivate) {
-    }
 }

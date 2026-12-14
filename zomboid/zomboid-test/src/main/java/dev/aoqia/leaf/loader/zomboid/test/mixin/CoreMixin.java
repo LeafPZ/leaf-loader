@@ -23,7 +23,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 
 import zombie.core.Core;
-import zombie.core.IntegrityReport;
 
 @Mixin(Core.class)
 public class CoreMixin {

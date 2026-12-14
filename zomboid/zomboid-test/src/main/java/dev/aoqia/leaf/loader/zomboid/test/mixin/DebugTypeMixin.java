@@ -20,11 +20,10 @@
 package dev.aoqia.leaf.loader.zomboid.test.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 
 import zombie.debug.DebugType;
 
 @Mixin(DebugType.class)
 public enum DebugTypeMixin {
-    LOADER_ZOMBOID_TEST_A();
+    LOADER_ZOMBOID_TEST_A()
 }

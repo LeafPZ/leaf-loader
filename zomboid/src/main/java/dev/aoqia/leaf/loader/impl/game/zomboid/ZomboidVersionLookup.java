@@ -217,12 +217,12 @@ public final class ZomboidVersionLookup {
     }
 
     private static final class GameVersionVisitor extends ClassVisitor implements Analyzer {
-        private int patch = -1;
         private int major = -1;
         private int minor = -1;
+        private int patch = -1;
         private String gitHash = null;
 
-        // Visit the BIPUSH 41, BIPUSH 78, LDC "" (for 41.78.16) instructions
+        // Visit the BIPUSH 42, BIPUSH 23, BIPUSH 0 (for 42.23.0) instructions
         // and store these statics, including revision number (only present on 42)
 
         GameVersionVisitor() {
@@ -258,33 +258,8 @@ public final class ZomboidVersionLookup {
                             major = operand;
                         } else if (minor == -1) {
                             minor = operand;
-                        }
-                    }
-
-                    @Override
-                    protected void visitAnyInsn() {
-                    }
-                };
-            }
-
-            // Capture LDC instruction for patch number.
-            if (patch == -1 && name.equals("getGameAndBuildVersion")) {
-                return new InsnFwdMethodVisitor() {
-                    @Override
-                    public void visitInvokeDynamicInsn(String name, String descriptor,
-                        Handle bootstrapMethodHandle, Object... bootstrapMethodArguments)
-                    {
-                        if (patch != -1) {
-                            return;
-                        }
-
-                        if (!name.equals("makeConcatWithConstants")) {
-                            return;
-                        }
-
-                        Object arg = bootstrapMethodArguments[0];
-                        if (arg instanceof String) {
-                            patch = Integer.parseInt(((String) arg).replace(".", "").trim());
+                        } else if (patch == -1) {
+                            patch = operand;
                         }
                     }
 
